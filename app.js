@@ -141,3 +141,21 @@ for (const el of $$('.rv')) revealer ? revealer.observe(el) : el.classList.add('
 
 
 }
+
+// demo clips: play only while visible, pause otherwise
+(() => {
+  const vids = [...document.querySelectorAll('figure.clip video')];
+  if (!vids.length) return;
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) { vids.forEach(v => { v.controls = true; }); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !v.closest('[hidden]')) { v.preload = 'auto'; v.play().catch(() => { v.controls = true; }); }
+    else v.pause();
+  }), { threshold: 0.35 });
+  vids.forEach(v => io.observe(v));
+  document.addEventListener('click', ev => {
+    if (!ev.target.closest('[role=tab]')) return;
+    setTimeout(() => vids.forEach(v => { if (v.closest('[hidden]')) v.pause(); else { io.unobserve(v); io.observe(v); } }), 50);
+  });
+})();
