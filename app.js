@@ -81,7 +81,7 @@ $('#skillgrid').innerHTML = skills.map(([h, c, items]) =>
 // Photos: show the image once it loads, keep the placeholder if the file isn't there yet
 for (const box of $$('.photo')) {
   const img = $('img', box);
-  const ok = () => box.classList.add('has-img');
+  const ok = () => { box.classList.add('has-img'); $('#t-pics').hidden = false; };
   const miss = () => { img.style.display = 'none'; };
   if (img.complete) { img.naturalWidth ? ok() : miss(); }
   img.addEventListener('load', ok);
