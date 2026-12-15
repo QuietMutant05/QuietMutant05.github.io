@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahil Kulhari</title>
+<meta name="claude:search" content="A personal portfolio website in a macOS desktop style, with frosted-glass windows, widgets and a menu bar. Visitors read about a student's analytics internship work, browse machine learning projects with their results, and find resume and contact links. Light and dark themes; also called a developer portfolio or personal homepage.">
+<meta name="description" content="Sahil Kulhari: final-year B.Tech CSE (AI & ML) student at Manipal University Jaipur and data analyst intern at Myntra. ML, GenAI, privacy and ranking projects with code and results.">
+<meta property="og:title" content="Sahil Kulhari: ML and data science portfolio">
+<meta property="og:description" content="Myntra D2C analytics internship and seven ML, GenAI, privacy and ranking projects with code and results.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="wall" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4 0 4 1.6 4.8 4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol>
+</svg>
+
+<header class="menubar">
+  <span class="logo">SK</span>
+  <span class="me">Sahil Kulhari</span>
+  <nav aria-label="Sections">
+    <a href="#about">About</a><a href="#myntra">Myntra</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="right">
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg><use href="#i-moon"/></svg></button>
+    <span class="clock" id="clock"></span>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="win intro rv">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="t">About Sahil</span></div>
+    <div class="body">
+      <!-- PHOTO: save your photo as assets/profile.jpg (portrait, about 800 x 1000 px). It appears here on its own. -->
+      <div class="avatar photo"><img src="assets/profile.jpg" alt="Sahil Kulhari"><div class="ph"><div><b>SK</b><small>Your photo<br>goes here</small></div></div></div>
+      <div>
+        <div class="hello">Hi, I'm</div>
+        <h1>Sahil Kulhari</h1>
+        <p class="lede">Final-year B.Tech CSE (AI &amp; ML) student at Manipal University Jaipur and data analyst intern at Myntra. I build ML and LLM systems end to end, and dashboards that whole teams work from.</p>
+        <div class="btns">
+          <a class="btn pri" href="#projects"><svg><use href="#i-grid"/></svg>See my projects</a>
+          <a class="btn" href="Sahil_Kulhari_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-doc"/></svg>Resume</a>
+          <a class="btn" href="https://github.com/QuietMutant05" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="widgets">
+    <div class="wdg rv" style="--c:var(--green)"><div class="k"><i></i>Now</div><div class="v">Myntra</div><div class="s">Data analyst intern, D2C analytics team</div></div>
+    <div class="wdg rv" style="--c:var(--blue)"><div class="k"><i></i>Projects</div><div class="v big">9</div><div class="s">ML, GenAI, privacy and ranking, each with code, tests and results</div></div>
+    <div class="wdg rv" style="--c:var(--orange)"><div class="k"><i></i>Studying</div><div class="v">B.Tech CSE (AI &amp; ML)</div><div class="s">Manipal University Jaipur, 2023 to 2027</div></div>
+    <div class="wdg rv" style="--c:var(--pink)"><div class="k"><i></i>Hackathons</div><div class="v">1st runner up</div><div class="s">IEEE Xypher 2025, team of 4, built in 24 hours</div></div>
+    <div class="wdg wide opento rv" style="--c:var(--blue)"><div class="k"><i></i>Open to</div><div class="s" style="font-size:15px;color:var(--ink);margin-top:8px">AI/ML and data science roles, internships and full-time</div>
+      <div class="minis"><span>GenAI and LLMs</span><span>Recommender systems</span><span>Search and ranking</span><span>Analytics</span></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="head rv"><h2>About me</h2><p>Pick a tab: who I am, how I build projects, my journey so far, my skills, or community and awards.</p></div>
+  <div class="win rv">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="t">About · Sahil</span></div>
+    <div class="finder">
+      <div class="side" role="tablist" aria-label="About me">
+        <button role="tab" aria-selected="true" aria-controls="p-who" id="t-who"><svg><use href="#i-user"/></svg>Who I am</button>
+        <button role="tab" aria-selected="false" aria-controls="p-how" id="t-how"><svg><use href="#i-code"/></svg>How I build</button>
+        <button role="tab" aria-selected="false" aria-controls="p-jour" id="t-jour"><svg><use href="#i-bag"/></svg>Journey</button>
+        <button role="tab" aria-selected="false" aria-controls="p-skills" id="t-skills"><svg><use href="#i-grid"/></svg>Skills</button>
+        <button role="tab" aria-selected="false" aria-controls="p-comm" id="t-comm"><svg><use href="#i-people"/></svg>Community and awards</button>
+      </div>
+      <div>
+        <div class="pane on" role="tabpanel" id="p-who" aria-labelledby="t-who">
+          <div class="who">
+            <!-- PHOTO: save a second professional photo as assets/profile-2.jpg (portrait). It appears here on its own. -->
+            <div class="avatar photo sm"><img src="assets/profile-2.jpg" alt="Sahil Kulhari"><div class="ph"><div><b>SK</b><small>Photo</small></div></div></div>
+            <div>
+              <h3>Data analyst turning ML engineer</h3>
+              <p class="sub">I started in data, writing SQL and building dashboards for Myntra's direct-to-consumer brands, and I'm moving toward machine learning engineering. Analytics taught me to check every number before I trust it, and that's how I build models too.</p>
+            </div>
+          </div>
+          <ul class="facts">
+            <li><b>Now</b><span>Data analyst intern, Myntra D2C analytics</span></li>
+            <li><b>Studying</b><span>B.Tech CSE (AI &amp; ML), Manipal University Jaipur, 2023 to 2027</span></li>
+            <li><b>Open to</b><span>AI/ML and data science roles, internships and full-time</span></li>
+            <li><b>Interests</b><span>GenAI and LLMs, privacy-preserving ML, recommender systems, search and ranking</span></li>
+          </ul>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-how" aria-labelledby="t-how" hidden>
+          <h3>How I build projects</h3>
+          <p class="sub">I build the kind of tools I'd want to use, and I measure them the way real teams do.</p>
+          <div class="rules">
+            <div class="rule" style="--c:var(--blue)"><span class="n">1</span><div><b>Grounded, not guessed</b><small>Lerno.ai cites a source for every sentence, and code checks each one before you see it.</small></div></div>
+            <div class="rule" style="--c:var(--green)"><span class="n">2</span><div><b>Real data, fair tests</b><small>Public benchmarks with their official splits, so results can be compared with published work.</small></div></div>
+            <div class="rule" style="--c:var(--orange)"><span class="n">3</span><div><b>Honest results</b><small>Every README says where the model falls short, not only where it wins.</small></div></div>
+            <div class="rule" style="--c:var(--pink)"><span class="n">4</span><div><b>Built to ship</b><small>Tests, CI and an API or demo, so someone else can run it.</small></div></div>
+          </div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-jour" aria-labelledby="t-jour" hidden>
+          <h3>Journey so far</h3>
+          <ul class="timeline">
+            <li><b>Data Analyst Intern, Myntra</b><small>D2C analytics team · now</small></li>
+            <li><b>Backend Developer Intern, Rahi Platform Technologies</b><small>Java, Spring Boot, REST APIs · Jul to Aug 2025</small></li>
+            <li><b>1st Runner Up, IEEE Xypher Hackathon</b><small>AI mental health platform · 2025</small></li>
+            <li><b>Smart India Hackathon</b><small>Disaster risk monitoring from satellite images · 2024</small></li>
+            <li><b>B.Tech CSE (AI &amp; ML), Manipal University Jaipur</b><small>2023 to 2027</small></li>
+          </ul>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-skills" aria-labelledby="t-skills" hidden>
+          <h3>Skills</h3>
+          <div class="skills" id="skillgrid"></div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-comm" aria-labelledby="t-comm" hidden>
+          <h3>Community and awards</h3>
+          <p class="sub">I co-lead outreach for GDG MUJ, the Google Developer Groups chapter at Manipal University Jaipur, bringing students to the chapter's tech events and workshops.</p>
+          <div class="award"><span class="ic" style="--c:var(--orange)"><svg><use href="#i-trophy"/></svg></span><div><b>1st Runner Up, IEEE Xypher Hackathon 2025</b><small>Led a team of 4 to build an AI mental health platform in 24 hours.</small></div></div>
+          <div class="award"><span class="ic" style="--c:var(--blue)"><svg><use href="#i-spark"/></svg></span><div><b>Smart India Hackathon 2024</b><small>AI-based disaster risk monitoring from satellite imagery.</small></div></div>
+          <div class="award"><span class="ic" style="--c:var(--green)"><svg><use href="#i-doc"/></svg></span><div><b>Certifications</b><small>Machine Learning (Coursera) · CS50 AI with Python (Harvard edX)</small></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MYNTRA -->
+<section id="myntra">
+  <div class="head rv"><h2>My internship at Myntra</h2><p>On the D2C analytics team I turned scattered trackers into a few dashboards the team opens every morning, each fed by data that refreshes on its own.</p></div>
+  <div class="win rv">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="t">Myntra · D2C Analytics</span></div>
+    <div class="finder">
+      <div class="side" role="tablist" aria-label="Internship work">
+        <div class="lbl">Dashboards</div>
+        <button role="tab" aria-selected="true" aria-controls="p-sam" id="t-sam"><svg><use href="#i-trophy"/></svg>SAM leaderboard</button>
+        <button role="tab" aria-selected="false" aria-controls="p-brk" id="t-brk"><svg><use href="#i-chart"/></svg>Brokenness tracker</button>
+        <button role="tab" aria-selected="false" aria-controls="p-one" id="t-one"><svg><use href="#i-link"/></svg>One link, not many</button>
+        <div class="lbl">Also built</div>
+        <button role="tab" aria-selected="false" aria-controls="p-auto" id="t-auto"><svg><use href="#i-bolt"/></svg>Automated trackers</button>
+        <button role="tab" aria-selected="false" aria-controls="p-trend" id="t-trend"><svg><use href="#i-spark"/></svg>Trend detection pitch</button>
+        <button role="tab" aria-selected="false" aria-controls="p-pics" id="t-pics"><svg><use href="#i-people"/></svg>Photos</button>
+      </div>
+      <div>
+        <div class="pane on" role="tabpanel" id="p-sam" aria-labelledby="t-sam">
+          <h3>SAM performance dashboard</h3>
+          <p class="sub">A web dashboard that ranks the SAMs, the account managers who each look after a set of D2C brands, on one fair weighted score. I presented it to the D2C director and it was well received.</p>
+          <div class="cols">
+            <div>
+              <ul>
+                <li>Each SAM gets a score across <b>5 metrics</b>, compared this year against last year and over the last three months.</li>
+                <li>Growth % alone favours SAMs with small brands, so GMV and ads also score rupees added and the gap to the group average.</li>
+                <li>A lower average selling price counts as better pricing, since it's kinder to customers.</li>
+                <li>Personal care isn't scored on new styles: people rebuy the same products, so low freshness is expected there.</li>
+                <li>Filters, insight cards, KPI tiles, trend charts and the leaderboard sit on one page.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4>How the score is weighted</h4>
+              <div class="wrow" style="--w:100%;--c:var(--blue)"><span>GMV</span><div class="track"><div class="fill"></div></div><b>40%</b></div>
+              <div class="wrow" style="--w:75%;--c:var(--pink)"><span>Ads</span><div class="track"><div class="fill"></div></div><b>30%</b></div>
+              <div class="wrow" style="--w:25%;--c:var(--green)"><span>Selection</span><div class="track"><div class="fill"></div></div><b>10%</b></div>
+              <div class="wrow" style="--w:25%;--c:var(--orange)"><span>Funnel</span><div class="track"><div class="fill"></div></div><b>10%</b></div>
+              <div class="wrow" style="--w:25%;--c:var(--mute)"><span>Pricing</span><div class="track"><div class="fill"></div></div><b>10%</b></div>
+              <p class="note">Ads covers budget used and share of styles on ads. Selection covers new styles and broken top styles. Funnel covers consideration, conversion and add-to-cart.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-brk" aria-labelledby="t-brk" hidden>
+          <h3>Brokenness tracker and weekly mailer</h3>
+          <p class="sub">Shows how many of each brand's best-selling styles are broken or out of stock, so the team can fix availability before it costs sales.</p>
+          <div class="cols">
+            <ul>
+              <li>Measured on each brand's top styles, the ones that make up 80% of its sales, so a long tail of slow sellers doesn't hide the real problem.</li>
+              <li>A month-by-month trend view and a live all-brands view, with multi-brand search and filters for business unit, cohort and account manager.</li>
+              <li>Every Monday morning an email goes out to the brand team with the list of broken and out-of-stock styles to act on.</li>
+            </ul>
+            <div class="flow">
+              <div class="step" style="--c:var(--orange)"><span class="n">1</span><div><b>Databricks</b><small>A scheduled job pulls fresh data every day</small></div></div>
+              <div class="step" style="--c:var(--blue)"><span class="n">2</span><div><b>Python + Google Sheets</b><small>A notebook reads the current brand list and writes the raw data</small></div></div>
+              <div class="step" style="--c:var(--green)"><span class="n">3</span><div><b>Apps Script dashboard</b><small>The web page reads the sheet, nothing to update by hand</small></div></div>
+              <div class="step" style="--c:var(--pink)"><span class="n">4</span><div><b>Monday mailer</b><small>The action list lands in the team's inbox</small></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-one" aria-labelledby="t-one" hidden>
+          <h3>One link instead of a stack of trackers</h3>
+          <p class="sub">Before, checking a brand meant opening separate sheets for sales, ads, pricing, stock and selection. I built the dashboards so nobody has to look at different trackers.</p>
+          <div class="merge">
+            <div class="many"><span>Sales and GMV tracker</span><span>Ads tracker</span><span>Pricing sheet</span><span>Inventory and selection sheet</span><span>Funnel report</span></div>
+            <div class="arrow" aria-hidden="true">→</div>
+            <div class="one">One dashboard link<small>Every metric for a brand or SAM, with filters, trends and the leaderboard, refreshed automatically from one raw data tab.</small></div>
+          </div>
+          <ul class="stack-line">
+            <li>The data refreshes on a schedule, so the numbers are current when the team opens the link in the morning.</li>
+            <li>The same filters work across every view, so one click narrows everything to a brand, business unit or manager.</li>
+          </ul>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-auto" aria-labelledby="t-auto" hidden>
+          <h3>Automated trackers and pipelines</h3>
+          <p class="sub">Reports that used to be rebuilt by hand now update themselves every morning.</p>
+          <ul>
+            <li><b>D2C GMV tracker:</b> D2C sales against the whole platform by zone and city, month to date and full months, with a business-unit filter, units sold and average selling price.</li>
+            <li><b>Inventory tracker:</b> daily inventory and style counts by city, warehouse and brand.</li>
+            <li><b>Robust SQL pipelines:</b> heavy Presto/Trino queries pulled in small date chunks that resume where they stopped if the connection drops.</li>
+            <li><b>Pareto analysis:</b> which article types and styles make up the top 80% of GMV, by business unit, with growth over last year.</li>
+            <li><b>Missing styles:</b> found top-selling D2C styles that weren't listed on M-Now, Myntra's fast-delivery service, so the team could get them added.</li>
+          </ul>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-trend" aria-labelledby="t-trend" hidden>
+          <h3>Trend detection pitch</h3>
+          <p class="sub">I pitched a trend-detection model to the Director of D2C and secured funding to build it.</p>
+          <ul>
+            <li>The idea: watch fashion search interest on public trend sources to spot rising styles early.</li>
+            <li>The goal: inventory that's ready before demand peaks, not after.</li>
+          </ul>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-pics" aria-labelledby="t-pics" hidden>
+          <h3>At Myntra</h3>
+          <p class="sub">A few moments from my internship.</p>
+          <!-- PHOTOS: save Myntra photos as assets/myntra-1.jpg, assets/myntra-2.jpg and assets/myntra-3.jpg (landscape). They appear here on their own. -->
+          <div class="gallery">
+            <div class="shot photo"><img src="assets/myntra-1.jpg" alt="At Myntra"><div class="ph"><small>Photo 1</small></div></div>
+            <div class="shot photo"><img src="assets/myntra-2.jpg" alt="At Myntra"><div class="ph"><small>Photo 2</small></div></div>
+            <div class="shot photo"><img src="assets/myntra-3.jpg" alt="At Myntra"><div class="ph"><small>Photo 3</small></div></div>
+          </div>
+        </div>
+
+        <div class="pane stack-pane" style="display:block;padding-top:0">
+          <div class="chips"><span class="chip">SQL (Presto / Trino)</span><span class="chip">Databricks</span><span class="chip">Python and pandas</span><span class="chip">Google Apps Script</span><span class="chip">Google Sheets</span><span class="chip">Pareto and YoY analysis</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="head rv"><h2>Projects</h2><p>Pick a project to see why I built it, what it changes and who would use it. Every number comes from a real run.</p></div>
+  <div class="win rv">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="t">Projects</span></div>
+    <div class="finder">
+      <div class="side" role="tablist" aria-label="Projects">
+        <div class="lbl">Featured</div>
+        <button role="tab" aria-selected="true" aria-controls="p-msp" id="t-msp"><svg><use href="#i-chart"/></svg>Market sentiment</button>
+        <button role="tab" aria-selected="false" aria-controls="p-forget" id="t-forget"><svg><use href="#i-bolt"/></svg>ForgetMe privacy</button>
+        <button role="tab" aria-selected="false" aria-controls="p-lerno" id="t-lerno"><svg><use href="#i-spark"/></svg>Lerno.ai</button>
+        <button role="tab" aria-selected="false" aria-controls="p-policy" id="t-policy"><svg><use href="#i-doc"/></svg>PolicyLens</button>
+        <!-- NEW PROJECT TABS: add a button here and a matching pane below for each new project -->
+        <div class="lbl">Also built</div>
+        <button role="tab" aria-selected="false" aria-controls="p-more" id="t-more"><svg><use href="#i-grid"/></svg>More projects</button>
+      </div>
+      <div>
+        <div class="pane on" role="tabpanel" id="p-msp" aria-labelledby="t-msp">
+          <span class="tag" style="--c:var(--green)">NLP · LightGBM · PyTorch GRU</span>
+          <h3>Predicting stock moves from Twitter sentiment</h3>
+          <div class="cols">
+            <div class="stackc">
+              <p class="desc">Predicts whether a stock goes up or down tomorrow from 120k real tweets and its price history, on the StockNet benchmark's exact test split. Tweets are timed so the model never sees the future, and a finance-aware sentiment scorer knows words like calls, puts and downgrade.</p>
+              <div class="metrics">
+                <div class="metric"><b>54.3%</b><span>next-day accuracy (GRU)</span></div>
+                <div class="metric"><b>0.084</b><span>MCC, published model 0.081</span></div>
+                <div class="metric"><b>87</b><span>US stocks, look-ahead safe</span></div>
+              </div>
+              <div class="btns">
+                <a class="btn pri demo" href="demos/market-sentiment/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Try it</a>
+                <a class="btn" href="https://github.com/QuietMutant05/market-sentiment-prediction" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Code</a>
+              </div>
+            </div>
+            <div>
+              <div class="preview" aria-label="Preview of the model results">
+                <div class="pbar"><i></i><i></i><i></i><em>Test accuracy, 3,720 samples</em></div>
+                <div class="pbody" id="msp-bars"></div>
+              </div>
+              <p class="small" style="margin-top:8px">Daily moves are mostly noise: the published deep model gets about 58%. The GRU's MCC of 0.084 is on par with its 0.081.</p>
+            </div>
+          </div>
+          <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Millions of traders read stock chatter on social media, but general sentiment tools misread its slang: "buying calls" scores as neutral.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>A finance-aware scorer that reads that slang, and an honest test of whether chatter predicts prices: a small, real edge, on par with published research.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>A "market mood" meter for each stock in a trading app, alerts when chatter turns negative, and a sentiment signal for research teams.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Brokerage and investing apps, financial news sites, and quant research teams.</span></div></div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-forget" aria-labelledby="t-forget" hidden>
+          <span class="tag" style="--c:var(--pink)">Privacy · Machine unlearning · SISA · Gradio</span>
+          <h3>ForgetMe: proof that an AI really forgot your data</h3>
+          <div class="cols">
+            <div class="stackc">
+              <p class="desc">Shows each user what an AI app did with their files: which ones it used, for what and for how long, what it deleted and what it still keeps. Each use needs a permission that expires, and personal details like phone, card, Aadhaar and PAN numbers are flagged on upload.</p>
+              <p class="desc">When you ask to be forgotten, your data leaves the file store, the search index and the trained model itself. Then an attack test checks that the model can't tell you were ever in it, and you get a signed certificate. Every step is written to a tamper-evident log.</p>
+              <div class="metrics">
+                <div class="metric"><b>0.98 → 0.54</b><span>attack score after unlearning (0.5 is a guess)</span></div>
+                <div class="metric"><b>5 s</b><span>per deletion with 5 shards, 27 s retraining all</span></div>
+                <div class="metric"><b>Exact</b><span>same model as retraining from scratch</span></div>
+              </div>
+              <div class="btns">
+                <a class="btn pri demo" href="demos/forgetme/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Try it</a>
+                <a class="btn" href="https://github.com/QuietMutant05/forgetme" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Code</a>
+              </div>
+            </div>
+            <div>
+              <div class="preview" aria-label="Benchmark results">
+                <div class="pbar"><i></i><i></i><i></i><em>Can an attacker tell you were in the model?</em></div>
+                <div class="pbody" id="fm-bars"></div>
+              </div>
+              <p class="small" style="margin-top:8px">36k real Wayfair product listings shared among 2,000 simulated users; 100 users asked to be forgotten. Deleting only the files leaves the model remembering them.</p>
+            </div>
+          </div>
+          <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Pressing delete in an AI app removes your file, not what the model learned from it. My test shows an attacker can still pick out deleted users with a 0.98 score.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>Real forgetting with proof: the attack falls to 0.54, close to a coin flip, and each deletion takes 5 seconds instead of a 27-second full retrain.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>Honouring the right to erasure under India's DPDP Act and Europe's GDPR, with a certificate to show users and auditors.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Any company that trains AI on customer data: banks, health apps, e-commerce and HR platforms.</span></div></div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-lerno" aria-labelledby="t-lerno" hidden>
+          <span class="tag" style="--c:var(--blue)">GenAI · RAG · Claude API · FastAPI</span>
+          <h3>Lerno.ai: an AI tutor that cites every sentence</h3>
+          <div class="cols">
+            <div class="stackc">
+              <p class="desc">Ask a question and Lerno answers from Wikipedia with a source on every sentence. Code then checks each sentence against its source and sends weak answers back for one repair. AI-written animation code is checked for unsafe calls before anything runs it.</p>
+              <div class="metrics">
+                <div class="metric"><b>Every</b><span>sentence carries a source</span></div>
+                <div class="metric"><b>Hybrid</b><span>BM25 + TF-IDF retrieval</span></div>
+                <div class="metric"><b>21</b><span>automated tests with CI</span></div>
+              </div>
+              <div class="btns">
+                <a class="btn pri demo" href="demos/lerno-ai/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Try it</a>
+                <a class="btn" href="https://github.com/QuietMutant05/lerno-ai" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Code</a>
+              </div>
+            </div>
+            <div>
+              <!-- SCREENSHOT: once the demo is live, you can swap this preview for a screenshot saved as assets/lerno-demo.png -->
+              <div class="preview" aria-label="Preview of the citation checker">
+                <div class="pbar"><i></i><i></i><i></i><em>Citation checker</em></div>
+                <div class="pbody">
+                  <div class="chk"><q>A model overfits when it learns noise in the training data and does worse on new data.<small>[5]</small></q><span class="pill ok">Grounded</span></div>
+                  <div class="chk"><q>Dropout switches off a random fraction of neurons during training.<small>[6]</small></q><span class="pill ok">Grounded</span></div>
+                  <div class="chk"><q>Dropout was invented in 1998.<small>[6]</small></q><span class="pill bad">Number not in source</span></div>
+                  <div class="chk"><q>Overfitting is best fixed by adding more layers to the network.<small>[5]</small></q><span class="pill bad">Not supported</span></div>
+                </div>
+              </div>
+              <p class="small" style="margin-top:8px">Real output of the project's checker on example sentences.</p>
+            </div>
+          </div>
+          <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Students learn from AI chatbots that sound sure even when they're wrong, with no way to check where an answer came from.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>Every sentence comes with its source, and sentences the source doesn't support are caught before a student sees them.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>Doubt solving for students, revision notes built from a course's own material, and visual explainers with animations.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Ed-tech apps, coaching institutes, colleges and company training teams.</span></div></div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-policy" aria-labelledby="t-policy" hidden>
+          <span class="tag" style="--c:var(--orange)">NLP · Learning to rank · LightGBM · FastAPI</span>
+          <h3>PolicyLens: read any privacy policy in seconds</h3>
+          <div class="cols">
+            <div class="stackc">
+              <p class="desc">Paste any privacy policy and get a one-screen label: what the app collects, who it shares it with, why, your choices and rights, and how long it keeps your data. Risk flags call out ad sharing, location tracking, and silence on deletion rights.</p>
+              <p class="desc">Every line points at the paragraph behind it, so you can check it instead of trusting a model. Ask a question like "can I delete my account?" and it points at the exact sentences that answer it. No large language model involved.</p>
+              <div class="metrics">
+                <div class="metric"><b>0.76</b><span>F1 tagging 9 practice types, on 20 unseen policies</span></div>
+                <div class="metric"><b>60.9%</b><span>answers in its top 3, keyword search 54.4%</span></div>
+                <div class="metric"><b>Every</b><span>line on the label shows its evidence</span></div>
+              </div>
+              <div class="btns">
+                <a class="btn pri demo" href="demos/policylens/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Try it</a>
+                <a class="btn" href="https://github.com/QuietMutant05/policylens" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Code</a>
+              </div>
+            </div>
+            <div>
+              <div class="preview" aria-label="Test results by practice type">
+                <div class="pbar"><i></i><i></i><i></i><em>F1 on 20 policies it never saw</em></div>
+                <div class="pbody" id="pl-bars"></div>
+              </div>
+              <p class="small" style="margin-top:8px">Trained and tested on real website policies labelled by legal experts (OPP-115 and PrivacyQA). Data retention is the hardest category.</p>
+            </div>
+          </div>
+          <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Almost nobody reads privacy policies. They're long and vague, so people agree to location tracking and ad sharing without knowing it.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>A policy becomes one screen you can read in seconds, and every claim on it links to the sentence that backs it up.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>Checking an app before you sign up, a browser add-on that labels every site, and first-pass reviews of vendors' policies.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Privacy-minded users, browsers and app stores, and compliance and legal teams.</span></div></div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-more" aria-labelledby="t-more" hidden>
+          <h3>More projects</h3>
+          <p class="sub">Smaller builds, each solving one real problem, with code, tests and results on a public benchmark.</p>
+          <div class="rows" id="more"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="endgrid">
+    <div class="win contact rv">
+      <div class="bar"><div class="dots"><i></i><i></i><i></i></div><span class="t">Contact</span></div>
+      <div class="body">
+        <div>
+          <h2>Let's talk</h2>
+          <p class="desc" style="font-size:17px">I'm looking for AI/ML and data science roles. The quickest way to reach me is email or LinkedIn.</p>
+          <div class="btns"><a class="btn pri" href="Sahil_Kulhari_Resume.pdf" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg>Download resume</a></div>
+        </div>
+        <div class="links">
+          <a href="mailto:sahilkulhari17@gmail.com"><svg style="color:var(--pink)"><use href="#i-mail"/></svg><span>sahilkulhari17@gmail.com</span></a>
+          <a href="https://www.linkedin.com/in/sahilkulhari17" target="_blank" rel="noopener"><svg style="color:#0a66c2"><use href="#i-in"/></svg><span>linkedin.com/in/sahilkulhari17</span></a>
+          <a href="https://github.com/QuietMutant05" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg><span>github.com/QuietMutant05</span></a>
+        </div>
+      </div>
+    </div>
+    <!-- VIEWS: set your GoatCounter code at the top of app.js. The count and the link fill in on their own. -->
+    <div class="wdg views rv" style="--c:var(--green)" id="views">
+      <div class="k"><i></i>Site views</div>
+      <div class="v big" id="views-n">—</div>
+      <div class="s" id="views-s">Counting starts once the site is live.</div>
+      <a class="viewlink" id="views-link" href="#" hidden target="_blank" rel="noopener">See where visitors come from →</a>
+    </div>
+  </div>
+  <footer>Built by Sahil Kulhari · Every number on this page comes from a real run, linked in each repository.</footer>
+</section>
+</main>
+
+
+
+<script src="app.js"></script>
+</body>
+</html>
