@@ -3,10 +3,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const GH = 'https://github.com/QuietMutant05/';
 
-// VIEWS: after you sign up at goatcounter.com, put your site code here, for example 'sahilkulhari'.
-// In GoatCounter's settings, turn on "Allow adding visitor counts on your website" and
-// make the dashboard public, so the count and the "where visitors come from" link work.
-const GOATCOUNTER = '';
 
 // Five more projects. Every figure comes from the repository's own results files.
 const projects = [
@@ -134,24 +130,6 @@ for (const list of $$('[role=tablist]')) {
     });
   });
   select(tabs[0]);
-}
-
-// Site views from GoatCounter (counts visits, never names)
-if (GOATCOUNTER && /^[a-z0-9-]+$/.test(GOATCOUNTER)) {
-  const base = `https://${GOATCOUNTER}.goatcounter.com`;
-  const gc = document.createElement('script');
-  gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
-  gc.dataset.goatcounter = base + '/count';
-  document.body.appendChild(gc);
-  const link = $('#views-link');
-  link.href = base; link.hidden = false;
-  fetch(base + '/counter/TOTAL.json')
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(d => {
-      $('#views-n').textContent = String(d.count ?? '—').trim();
-      $('#views-s').textContent = 'visits since the site went live';
-    })
-    .catch(() => { $('#views-s').textContent = 'The count will show here soon.'; });
 }
 
 // Reveal on scroll
