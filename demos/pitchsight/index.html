@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PitchSight · one football camera to a tactical board · Sahil Kulhari</title>
+<meta name="claude:search" content="PitchSight demo: a computer vision project that turns broadcast football video into a tactical board. Visitors watch a sample clip, ask questions about it in plain English and jump to the moment, and open a notebook to try their own video. Mac-style widgets.">
+<meta name="description" content="Turn one broadcast football camera into a tactical board, then ask the match questions and jump to the moment. Try it on your own clip.">
+<meta property="og:title" content="PitchSight: ask a football match a question">
+<meta property="og:description" content="Computer vision that turns one broadcast camera into a tactical board you can question.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quietmutant05.github.io/demos/pitchsight/">
+<meta property="og:image" content="https://quietmutant05.github.io/demos/pitchsight/data/board.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./macui.css">
+<link rel="stylesheet" href="./app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f9d4d'/%3E%3Cg stroke='white' stroke-width='2.4' fill='none'%3E%3Crect x='6' y='9' width='20' height='14' rx='1.5'/%3E%3Cpath d='M16 9v14'/%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<nav class="menubar">
+  <a class="m" href="../../index.html" style="font-weight:600;flex:none">&#8249; Portfolio</a>
+  <svg class="glyph" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1f9d4d"/><g stroke="#fff" stroke-width="2.4" fill="none"><rect x="6" y="9" width="20" height="14" rx="1.5"/><path d="M16 9v14"/><circle cx="16" cy="16" r="3"/></g></svg>
+  <span class="app">PitchSight</span>
+  <button class="m" data-open="w-about">About</button>
+  <button class="m" data-open="w-how">How it works</button>
+  <a class="m" href="https://github.com/QuietMutant05/pitchsight" target="_blank" rel="noopener">GitHub</a>
+  <div class="right"><span id="clock"></span></div>
+</nav>
+
+<main class="desk-wrap">
+  <header class="hero">
+    <div>
+      <h1>Ask a football match a question.</h1>
+      <p>PitchSight turns one broadcast camera into a tactical board: every player tracked, plus pressing, passes, the offside line and who controls the space. Then you ask, and it shows you the moment.</p>
+    </div>
+    <div class="cta">
+      <a class="btn primary" id="tryTop" target="_blank" rel="noopener">Try your own video</a>
+      <button class="btn" id="goAsk">Ask the sample match</button>
+    </div>
+  </header>
+
+  <section class="desk">
+    <article class="w xl" id="w-board">
+      <h3><span class="ico" style="background:#1f9d4d">▶</span>The tactical board, from one camera</h3>
+      <div class="body">
+        <video id="board" class="vid" src="data/board.mp4" poster="data/board.jpg" controls muted loop playsinline preload="metadata" aria-label="30-second sample: broadcast view with tracked players beside a top-down tactical board"></video>
+        <div class="faint">30-second sample from a Bundesliga broadcast (ScoutingFeed), used as a non-commercial research demo. The footage belongs to its rights holders. The captions in this sample were written from templates, not by an AI model.</div>
+      </div>
+    </article>
+
+    <article class="w xl" id="w-ask">
+      <h3><span class="ico" style="background:#0a84ff">?</span>Ask the match</h3>
+      <div class="body askgrid">
+        <div class="askcol">
+          <form class="search" id="askForm"><input id="q" maxlength="200" aria-label="Your question about the clip" autocomplete="off" placeholder="When did Green's press break?"><button class="btn primary small" type="submit">Ask</button></form>
+          <div class="chips" id="chips"></div>
+          <div id="answer" class="answer" aria-live="polite"></div>
+          <div id="moments" class="moments"></div>
+          <div class="faint">Teams are called White and Green by kit colour. Answers come from built-in rules reading this clip's tracking data, right in your browser.</div>
+        </div>
+        <div class="askcol">
+          <video id="moment" class="vid" src="data/board.mp4" poster="data/board.jpg" muted playsinline preload="metadata" aria-label="The moment the answer refers to"></video>
+          <div class="spread"><span id="mLabel" class="muted">Pick a moment to watch it.</span><button class="btn small" id="replay" hidden>Replay</button></div>
+          <div class="lanes" id="lanes"></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="w xl try" id="w-try">
+      <h3><span class="ico" style="background:#ff9f0a">↑</span>Try your own video</h3>
+      <div class="body trygrid">
+        <div>
+          <div class="mid">Run PitchSight on your clip, free, on Google's GPU.</div>
+          <p class="muted">The button opens a Google Colab notebook. Sign in with a Google account, switch on the GPU, press play on each step and upload your clip. You get your own board to watch, question and download.</p>
+          <a class="btn primary" id="tryBtn" target="_blank" rel="noopener">Open the notebook in Colab</a>
+        </div>
+        <div class="list">
+          <div><b>What works:</b> the wide main-camera view in one continuous shot, up to 30 seconds.</div>
+          <div><b>What doesn't yet:</b> close-ups, replays, camera cuts and phone clips from the touchline.</div>
+          <div><b>Your video:</b> it goes to your own temporary Colab machine, not to this site. The last step deletes it.</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="w s"><h3><span class="ico" style="background:#30b158">⌖</span>Mapping error</h3><div class="body"><div class="big">0.5 m</div><div class="muted">between the board and hand-marked pitch points after 30 seconds of a moving camera, with no manual set-up.</div></div></article>
+    <article class="w s"><h3><span class="ico" style="background:#ff9f0a">●</span>Ball followed</h3><div class="body"><div class="big">92%</div><div class="muted">of the sample's 750 frames, one of the hardest things to track on a wide shot.</div></div></article>
+    <article class="w s"><h3><span class="ico" style="background:#bf5af2">◎</span>Players tracked</h3><div class="body"><div class="big">23</div><div class="muted">people on the pitch in an average frame, officials included.</div></div></article>
+  </section>
+
+  <section class="section">
+    <h2>Why I built it, and who it's for</h2>
+    <div class="cards">
+      <div class="card"><h4>Why</h4><p>Player tracking usually means GPS vests or a stadium full of cameras. Most open projects stop at boxes and dots. I wanted one ordinary video to answer football questions, like when a press broke.</p></div>
+      <div class="card"><h4>Who it helps</h4><p>Small clubs and academies that film matches but can't pay for tracking. Scouts who want numbers from a clip. Analysts and creators who need a clear picture of one phase of play.</p></div>
+      <div class="card"><h4>Impact</h4><p>One camera is enough to start. The pitch is found without anyone clicking points, and answers point to a moment you can watch, so you check it instead of trusting it.</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What it can't do yet</h2>
+    <div class="card list limits">
+      <div><b>One clip measured.</b> The numbers above come from this one sample, so another match may do better or worse.</div>
+      <div><b>Passes are undercounted.</b> A quick one-touch pass can be missed when the ball detector blinks.</div>
+      <div><b>No shirt numbers on wide shots.</b> They're a few blurry pixels, so it named nobody here instead of guessing. "Track 72" is a tracker ID.</div>
+      <div><b>No goals, shots or fouls.</b> They aren't in the tracking data, and it says so when you ask.</div>
+      <div><b>Not a VAR.</b> The offside line is a visual guide from the players on screen.</div>
+    </div>
+  </section>
+  <footer class="foot">Built by Sahil Kulhari · Code is open source under AGPL-3.0 · Match footage belongs to its rights holders</footer>
+</main>
+
+<div class="veil" id="w-how"><div class="win" role="dialog" aria-label="How it works"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">How it works</div></div><div class="wb">
+  <h2>From a TV picture to a board you can question</h2>
+  <ol class="steps">
+    <li><div><b>Find the players and the ball.</b> A YOLO26 detector looks at every frame, and ByteTrack keeps the same ID on each player as they move.</div></li>
+    <li><div><b>Split the teams.</b> Shirt colours are clustered with the grass masked out, and each track votes for its team.</div></li>
+    <li><div><b>Find the pitch by itself.</b> It tries thousands of camera positions and keeps the one whose pitch template lands best on the painted white lines.</div></li>
+    <li><div><b>Follow the camera.</b> ORB features measure how the camera moves, and every frame is snapped back onto the lines. Without that snap the error grew to almost 5 m.</div></li>
+    <li><div><b>Read the game.</b> Positions in metres give speed, possession, passes, pressing within 5 m, the offside line and which team reaches each zone first.</div></li>
+    <li><div><b>Answer questions.</b> All of it becomes a small timeline of events. Your question is matched to those facts, and the answer names the second it happened.</div></li>
+  </ol>
+</div></div></div>
+
+<div class="veil" id="w-about"><div class="win" role="dialog" aria-label="About this project"><div class="tb"><div class="dots"><i></i><i></i><i></i></div><div class="t">About this project</div></div><div class="wb">
+  <h2>PitchSight</h2>
+  <p>Built by Sahil Kulhari, B.Tech CSE (AI and ML), Manipal University Jaipur.</p>
+  <p><b>Stack:</b> Python, Ultralytics YOLO26, ByteTrack, OpenCV, SciPy, scikit-learn, Gradio. The code can also send the match facts to Claude for free-form questions, which needs an API key and isn't switched on here.</p>
+  <p><a href="https://github.com/QuietMutant05/pitchsight" target="_blank" rel="noopener">Source code on GitHub</a></p>
+</div></div></div>
+
+<script src="./macui.js"></script>
+<script src="./ask.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
