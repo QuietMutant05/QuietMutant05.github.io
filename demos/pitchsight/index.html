@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PitchSight · one football camera to a tactical board · Sahil Kulhari</title>
-<meta name="claude:search" content="PitchSight demo: a computer vision project that turns broadcast football video into a tactical board. Visitors watch a sample clip, ask questions about it in plain English and jump to the moment, and open a notebook to try their own video. Mac-style widgets.">
-<meta name="description" content="Turn one broadcast football camera into a tactical board, then ask the match questions and jump to the moment. Try it on your own clip.">
+<meta name="claude:search" content="PitchSight demo: a computer vision project that turns broadcast football video into a tactical board. Visitors watch a sample clip, follow one player's runs, read a playbook for each team, compare three matches filmed from three angles, ask questions in plain English and jump to the moment, and open a notebook to try their own video. Mac-style widgets.">
+<meta name="description" content="Turn one football camera into a tactical board: follow a player's run, read each team's playbook and ask the match questions. Try it on your own clip.">
 <meta property="og:title" content="PitchSight: ask a football match a question">
 <meta property="og:description" content="Computer vision that turns one broadcast camera into a tactical board you can question.">
 <meta property="og:type" content="website">
@@ -31,10 +31,11 @@
   <header class="hero">
     <div>
       <h1>Ask a football match a question.</h1>
-      <p>PitchSight turns one broadcast camera into a tactical board: every player tracked, plus pressing, passes, the offside line and who controls the space. Then you ask, and it shows you the moment.</p>
+      <p>PitchSight turns one broadcast camera into a tactical board: every player tracked, plus pressing, passes, the offside line and who controls the space. Follow one player's run, read each team's playbook, or ask a question and see the moment.</p>
     </div>
     <div class="cta">
       <a class="btn primary" id="tryTop" target="_blank" rel="noopener">Try your own video</a>
+      <button class="btn" type="button" data-clip="fixed">Follow a player</button>
       <button class="btn" id="goAsk">Ask the sample match</button>
     </div>
   </header>
@@ -66,6 +67,68 @@
       </div>
     </article>
 
+    <article class="w xl" id="w-focus">
+      <h3><span class="ico" style="background:#ffb800">◉</span>Follow one player</h3>
+      <div class="body">
+        <video id="sv" muted playsinline preload="auto" tabindex="-1" aria-hidden="true"></video>
+        <div class="sBar"><div class="seg sClips" role="group" aria-label="Match clip"></div>
+          <label class="row"><span class="muted">Player</span><select id="fWho" class="field who"></select></label></div>
+        <div class="fgrid">
+          <div class="askcol">
+            <canvas id="fClose" role="img" aria-label="Close-up of the match video that follows the chosen player"></canvas>
+            <div class="sCtl"><button class="btn small sPlay" type="button">Play</button><input class="sScrub" type="range" min="0" max="30" step="0.1" value="0" aria-label="Time in the clip"><span class="sTime muted"></span></div>
+            <div><div class="muted">Speed in km/h. Runs are shaded.</div><canvas id="fTrace" role="img" aria-label="Speed of the chosen player through the clip"></canvas></div>
+          </div>
+          <div class="askcol">
+            <canvas id="fBoard" role="img" aria-label="Pitch from above. The chosen player is ringed in gold and everyone else is faded"></canvas>
+            <div class="muted">Click anyone on the pitch to follow them instead.</div>
+            <div class="mid" id="fName"></div>
+            <div class="facts" id="fFacts"></div>
+          </div>
+        </div>
+        <div class="runs" id="fRuns"></div>
+        <div class="faint">Player numbers are tracker IDs, not shirt numbers. This footage shows where and how fast someone runs, not their body movement or stride. When two players cross, the tracker can mix them up, so those runs are marked.</div>
+      </div>
+    </article>
+
+    <article class="w xl" id="w-book">
+      <h3><span class="ico" style="background:#5e5ce6">≡</span>Team playbook</h3>
+      <div class="body">
+        <div class="sBar"><div class="seg sClips" role="group" aria-label="Match clip"></div><div class="seg" id="pTeams" role="group" aria-label="Team"></div></div>
+        <div class="fgrid">
+          <div class="askcol"><div class="book" id="pBook"></div></div>
+          <div class="askcol">
+            <canvas id="pWide" role="img" aria-label="The match video at the chosen moment"></canvas>
+            <div class="sCtl"><button class="btn small sPlay" type="button">Play</button><input class="sScrub" type="range" min="0" max="30" step="0.1" value="0" aria-label="Time in the clip"><span class="sTime muted"></span></div>
+            <canvas id="pBoard" role="img" aria-label="Pitch from above with the chosen team"></canvas>
+            <div class="muted" id="pCap"></div>
+            <div class="faint"><span id="pNote"></span> Something seen once or twice is marked as that, because it isn't a habit.</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="w xl" id="w-clips">
+      <h3><span class="ico" style="background:#40c8e0">▦</span>Three matches, three camera angles</h3>
+      <div class="body"><div class="clips3">
+        <div><img src="data/tv.jpg" alt="TV camera view with tracked players" loading="lazy" width="960" height="540"><h4>TV camera that pans and zooms</h4>
+          <p><b>Everything works here:</b> runs, playbook, passing, pressing, the offside line and ask the match. The pitch is found with no clicks.</p>
+          <p>Mapping error 0.5 m after 30 seconds.</p>
+          <button class="btn small" type="button" data-clip="tv">Open this clip</button>
+          <p class="faint" style="margin-top:10px">Bundesliga broadcast excerpt (ScoutingFeed), non-commercial research demo. Footage belongs to its rights holders.</p></div>
+        <div><img src="data/fixed.jpg" alt="A player in white running at goal, filmed by a fixed camera above the pitch" loading="lazy" width="960" height="540"><h4>Fixed camera that sees the whole pitch</h4>
+          <p><b>Works:</b> runs and team shape, with all 22 players in view. <b>Doesn't:</b> passing and pressing, because the ball is about 6 pixels wide and was lost for most of the clip.</p>
+          <p>Checked against published positions: 96% of players found, typically 0.35 m off, right team 99.6% of the time.</p>
+          <button class="btn small" type="button" data-clip="fixed">Open this clip</button>
+          <p class="faint" style="margin-top:10px">Clip from <a href="https://www.kaggle.com/datasets/atomscott/soccertrack" target="_blank" rel="noopener">SoccerTrack</a>, Scott et al. 2022, GNU LGPL 3.0. Cropped and brightened.</p></div>
+        <div><img src="data/pano.jpg" alt="Wide panorama of a sunny university match" loading="lazy" width="960" height="540"><h4>Stitched panorama with a curved picture</h4>
+          <p><b>Works:</b> runs and team shape. <b>Harder:</b> players swap teams more often, and the ball couldn't be followed.</p>
+          <p>Checked against the map in the clip: 92% of players found within 3 m, typically 1.1 m off, right team 88% of the time.</p>
+          <button class="btn small" type="button" data-clip="pano">Open this clip</button>
+          <p class="faint" style="margin-top:10px">Clip from <a href="https://github.com/AtomScott/SoccerTrack-v2" target="_blank" rel="noopener">SoccerTrack v2</a>, Scott et al. 2025, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Cropped and denoised. The small map and labels in the picture are theirs.</p></div>
+      </div></div>
+    </article>
+
     <article class="w xl try" id="w-try">
       <h3><span class="ico" style="background:#ff9f0a">↑</span>Try your own video</h3>
       <div class="body trygrid">
@@ -82,8 +145,8 @@
       </div>
     </article>
 
-    <article class="w s"><h3><span class="ico" style="background:#30b158">⌖</span>Mapping error</h3><div class="body"><div class="big">0.5 m</div><div class="muted">between the board and hand-marked pitch points after 30 seconds of a moving camera, with no manual set-up.</div></div></article>
-    <article class="w s"><h3><span class="ico" style="background:#ff9f0a">●</span>Ball followed</h3><div class="body"><div class="big">92%</div><div class="muted">of the sample's 750 frames, one of the hardest things to track on a wide shot.</div></div></article>
+    <article class="w s"><h3><span class="ico" style="background:#30b158">⌖</span>Mapping error, TV clip</h3><div class="body"><div class="big">0.5 m</div><div class="muted">between the board and hand-marked pitch points after 30 seconds of a moving camera, with no manual set-up.</div></div></article>
+    <article class="w s"><h3><span class="ico" style="background:#ff9f0a">●</span>Ball followed</h3><div class="body"><div class="big">92%</div><div class="muted">of the TV clip's 750 frames, one of the hardest things to track on a wide shot.</div></div></article>
     <article class="w s"><h3><span class="ico" style="background:#bf5af2">◎</span>Players tracked</h3><div class="body"><div class="big">23</div><div class="muted">people on the pitch in an average frame, officials included.</div></div></article>
   </section>
 
@@ -99,9 +162,12 @@
   <section class="section">
     <h2>What it can't do yet</h2>
     <div class="card list limits">
-      <div><b>One clip measured.</b> The numbers above come from this one sample, so another match may do better or worse.</div>
+      <div><b>Three clips measured.</b> 30 seconds each, from three matches. The two wide-camera matches were filmed at the same ground, so another stadium may do better or worse.</div>
+      <div><b>New camera angles need setting up.</b> The TV view is found automatically. For the fixed camera and the panorama, someone marks a few pitch points once.</div>
+      <div><b>A playbook of one clip.</b> It shows what a team did in those 30 seconds, not its habits over a season, and it doesn't name formations.</div>
+      <div><b>Players can be mixed up.</b> If two opponents cross, the shirt colour gives the swap away and the track is split. Two team-mates crossing can't be told apart, so those runs say "check by eye".</div>
       <div><b>Passes are undercounted.</b> A quick one-touch pass can be missed when the ball detector blinks.</div>
-      <div><b>No shirt numbers on wide shots.</b> They're a few blurry pixels, so it named nobody here instead of guessing. "Track 72" is a tracker ID.</div>
+      <div><b>No shirt numbers on wide shots.</b> They're a few blurry pixels, so it named nobody here instead of guessing. "Track 165" is a tracker ID.</div>
       <div><b>No goals, shots or fouls.</b> They aren't in the tracking data, and it says so when you ask.</div>
       <div><b>Not a VAR.</b> The offside line is a visual guide from the players on screen.</div>
     </div>
@@ -117,6 +183,8 @@
     <li><div><b>Find the pitch by itself.</b> It tries thousands of camera positions and keeps the one whose pitch template lands best on the painted white lines.</div></li>
     <li><div><b>Follow the camera.</b> ORB features measure how the camera moves, and every frame is snapped back onto the lines. Without that snap the error grew to almost 5 m.</div></li>
     <li><div><b>Read the game.</b> Positions in metres give speed, possession, passes, pressing within 5 m, the offside line and which team reaches each zone first.</div></li>
+    <li><div><b>Study the runs.</b> A run is 15 km/h or more for at least a second. Each one gets its path, top speed, the gap to the nearest opponent, and how much of the space around the finish the team would reach first.</div></li>
+    <li><div><b>Write the playbook.</b> Shape, passing, pressing and runs are grouped for each team, with a count of examples and the moment each one happened.</div></li>
     <li><div><b>Answer questions.</b> All of it becomes a small timeline of events. Your question is matched to those facts, and the answer names the second it happened.</div></li>
   </ol>
 </div></div></div>
@@ -131,5 +199,6 @@
 <script src="./macui.js"></script>
 <script src="./ask.js"></script>
 <script src="./app.js"></script>
+<script src="./studio.js"></script>
 </body>
 </html>
