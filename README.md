@@ -13,7 +13,7 @@ Live at: https://quietmutant05.github.io
 | app.js | Tabs, project rows, skills, theme switch, clock |
 | Sahil_Kulhari_Resume.pdf | Resume, opened by both resume buttons |
 | assets/ | Photos (see assets/README.md) |
-| demos/ | Live demos of four projects, run in the browser from results exported by the real systems |
+| demos/ | Live demos of five projects, run in the browser from results exported by the real systems |
 
 ## Updating
 

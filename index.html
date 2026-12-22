@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A personal portfolio website in a macOS desktop style, with frosted-glass windows, widgets and a menu bar. Visitors read about a student's analytics internship work, browse machine learning projects with their results, and find resume and contact links. Light and dark themes; also called a developer portfolio or personal homepage.">
 <meta name="description" content="Sahil Kulhari: final-year B.Tech CSE (AI & ML) student at Manipal University Jaipur and data analyst intern at Myntra. ML, GenAI, privacy and ranking projects with code and results.">
 <meta property="og:title" content="Sahil Kulhari: ML and data science portfolio">
-<meta property="og:description" content="Myntra D2C analytics internship and nine ML, GenAI, privacy and ranking projects with code and results.">
+<meta property="og:description" content="Myntra D2C analytics internship and ten ML, GenAI, computer vision, privacy and ranking projects with code and results.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://quietmutant05.github.io/">
 <meta property="og:image" content="https://quietmutant05.github.io/assets/og-card.jpg">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Sahil Kulhari, ML and data science portfolio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sahil Kulhari: ML and data science portfolio">
-<meta name="twitter:description" content="Myntra D2C analytics internship and nine ML, GenAI, privacy and ranking projects with code and results.">
+<meta name="twitter:description" content="Myntra D2C analytics internship and ten ML, GenAI, computer vision, privacy and ranking projects with code and results.">
 <meta name="twitter:image" content="https://quietmutant05.github.io/assets/og-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,6 +257,7 @@
         <button role="tab" aria-selected="false" aria-controls="p-forget" id="t-forget"><svg><use href="#i-bolt"/></svg>ForgetMe privacy</button>
         <button role="tab" aria-selected="false" aria-controls="p-lerno" id="t-lerno"><svg><use href="#i-spark"/></svg>Lerno.ai</button>
         <button role="tab" aria-selected="false" aria-controls="p-policy" id="t-policy"><svg><use href="#i-doc"/></svg>PolicyLens</button>
+        <button role="tab" aria-selected="false" aria-controls="p-pitch" id="t-pitch"><svg><use href="#i-play"/></svg>PitchSight</button>
         <!-- NEW PROJECT TABS: add a button here and a matching pane below for each new project -->
         <div class="lbl">Also built</div>
         <button role="tab" aria-selected="false" aria-controls="p-more" id="t-more"><svg><use href="#i-grid"/></svg>More projects</button>
@@ -380,6 +381,39 @@
             </div>
           </div>
           <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Almost nobody reads privacy policies. They're long and vague, so people agree to location tracking and ad sharing without knowing it.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>A policy becomes one screen you can read in seconds, and every claim on it links to the sentence that backs it up.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>Checking an app before you sign up, a browser add-on that labels every site, and first-pass reviews of vendors' policies.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Privacy-minded users, browsers and app stores, and compliance and legal teams.</span></div></div>
+        </div>
+
+        <div class="pane" role="tabpanel" id="p-pitch" aria-labelledby="t-pitch" hidden>
+          <span class="tag" style="--c:var(--green)">Computer vision · YOLO26 · ByteTrack · OpenCV</span>
+          <h3>PitchSight: ask a football match a question</h3>
+          <figure class="clip"><video muted loop playsinline preload="none" poster="clips/pitchsight.jpg" aria-label="10-second demo of PitchSight tracking players beside a tactical board"><source src="clips/pitchsight.mp4" type="video/mp4"></video><figcaption>10-second demo · Bundesliga broadcast excerpt (ScoutingFeed), non-commercial research use</figcaption></figure>
+          <div class="cols">
+            <div class="stackc">
+              <p class="desc">Give it one broadcast clip and it tracks every player, finds the pitch by itself and draws a tactical board in real metres: pressing, passes, the offside line and who controls the space.</p>
+              <p class="desc">Then ask "when did the press break?" and it answers from the tracking data and jumps to that moment.</p>
+              <div class="metrics">
+                <div class="metric"><b>0.5 m</b><span>mapping error after 30 s of camera movement</span></div>
+                <div class="metric"><b>92%</b><span>of sample frames with the ball followed</span></div>
+                <div class="metric"><b>0</b><span>clicks to set up the pitch</span></div>
+              </div>
+              <div class="btns">
+                <a class="btn pri demo" href="demos/pitchsight/" target="_blank" rel="noopener"><svg><use href="#i-play"/></svg>Try it</a>
+                <a class="btn" href="https://github.com/QuietMutant05/pitchsight" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>Code</a>
+              </div>
+            </div>
+            <div>
+              <div class="preview" aria-label="Preview of ask the match">
+                <div class="pbar"><i></i><i></i><i></i><em>Ask the match</em></div>
+                <div class="pbody">
+                  <div class="chk"><q>Did any press win the ball back?<small>2 of 7 presses won the ball back, first at 26.0 s.</small></q><span class="pill ok">26.0 s</span></div>
+                  <div class="chk"><q>Who was the fastest player?<small>26.6 km/h by a Green player (track 72).</small></q><span class="pill ok">18.8 s</span></div>
+                  <div class="chk"><q>Who scored?<small>Goals aren't in the tracking data, so I can't answer that.</small></q><span class="pill bad">Not in the data</span></div>
+                </div>
+              </div>
+              <p class="small" style="margin-top:8px">Real answers on the 30-second sample clip, shortened. Accuracy was measured on this one clip.</p>
+            </div>
+          </div>
+          <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Player tracking usually means GPS vests or a stadium full of cameras. I wanted one ordinary video to answer football questions.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>One camera is enough to start, and every answer about a moment can be checked by watching it.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>Match review for a youth team, quick numbers on a player from a clip, and tactics breakdowns for videos.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Small clubs and academies, scouts, analysts and football creators.</span></div></div>
         </div>
 
         <div class="pane" role="tabpanel" id="p-more" aria-labelledby="t-more" hidden>
