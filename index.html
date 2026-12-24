@@ -118,7 +118,7 @@
         <div class="pane" role="tabpanel" id="p-jour" aria-labelledby="t-jour" hidden>
           <h3>Journey so far</h3>
           <ul class="timeline">
-            <li><b>Data Analyst Intern, Myntra</b><small>D2C analytics team · now</small></li>
+            <li><b>Data Analyst Intern, Myntra</b><small>D2C analytics team · Jul to Dec 2026</small></li>
             <li><b>Backend Developer Intern, Rahi Platform Technologies</b><small>Java, Spring Boot, REST APIs · Jul to Aug 2025</small></li>
             <li><b>1st Runner Up, IEEE Xypher Hackathon</b><small>AI mental health platform · 2025</small></li>
             <li><b>Smart India Hackathon</b><small>Disaster risk monitoring from satellite images · 2024</small></li>
@@ -300,7 +300,7 @@
               <p class="desc">Shows each user what an AI app did with their files: which ones it used, for what and for how long, what it deleted and what it still keeps. Each use needs a permission that expires, and personal details like phone, card, Aadhaar and PAN numbers are flagged on upload.</p>
               <p class="desc">When you ask to be forgotten, your data leaves the file store, the search index and the trained model itself. Then an attack test checks that the model can't tell you were ever in it, and you get a signed certificate. Every step is written to a tamper-evident log.</p>
               <div class="metrics">
-                <div class="metric"><b>0.98 → 0.54</b><span>attack score after unlearning (0.5 is a guess)</span></div>
+                <div class="metric"><b>0.91 → 0.57</b><span>attack score after unlearning, 5 shards (0.5 is a guess)</span></div>
                 <div class="metric"><b>5 s</b><span>per deletion with 5 shards, 27 s retraining all</span></div>
                 <div class="metric"><b>Exact</b><span>same model as retraining from scratch</span></div>
               </div>
@@ -317,7 +317,7 @@
               <p class="small" style="margin-top:8px">36k real Wayfair product listings shared among 2,000 simulated users; 100 users asked to be forgotten. Deleting only the files leaves the model remembering them.</p>
             </div>
           </div>
-          <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Pressing delete in an AI app removes your file, not what the model learned from it. My test shows an attacker can still pick out deleted users with a 0.98 score.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>Real forgetting with proof: the attack falls to 0.54, close to a coin flip, and each deletion takes 5 seconds instead of a 27-second full retrain.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>Honouring the right to erasure under India's DPDP Act and Europe's GDPR, with a certificate to show users and auditors.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Any company that trains AI on customer data: banks, health apps, e-commerce and HR platforms.</span></div></div>
+          <div class="pitch"><div class="pc" style="--c:var(--blue)"><b>Why I built it</b><span>Pressing delete in an AI app removes your file, not what the model learned from it. My test shows an attacker can still pick out deleted users with a 0.98 score.</span></div><div class="pc" style="--c:var(--green)"><b>Impact</b><span>Real forgetting with proof: with 5 shards the attack falls from 0.91 to 0.57, close to a coin flip, and each deletion takes 5 seconds instead of a 27-second full retrain.</span></div><div class="pc" style="--c:var(--orange)"><b>Use cases</b><span>Honouring the right to erasure under India's DPDP Act and Europe's GDPR, with a certificate to show users and auditors.</span></div><div class="pc" style="--c:var(--pink)"><b>Who'd use it</b><span>Any company that trains AI on customer data: banks, health apps, e-commerce and HR platforms.</span></div></div>
         </div>
 
         <div class="pane" role="tabpanel" id="p-lerno" aria-labelledby="t-lerno" hidden>
